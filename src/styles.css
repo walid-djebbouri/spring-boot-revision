@@ -1,1 +1,25 @@
 /* You can add global styles to this file, and also import other style files */
+b{
+  color: cornflowerblue;
+}
+table {
+  border: 1px  solid black;
+  align-content: center;
+
+}
+td, tr, th {
+  border: 1px  solid black;
+  margin: 10px;
+  width: 50%;
+  text-align: center;
+
+}
+
+.code {
+  background-color: cornflowerblue;
+  width: 50%;
+  alignment: center;
+  color: white ;
+  padding: 2%;
+
+}

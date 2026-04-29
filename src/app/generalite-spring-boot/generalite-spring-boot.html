@@ -1,0 +1,23 @@
+<h1>Généralité de Spring Boot </h1>
+
+<p> Jar et War c'est <b>format de ton application</b> et <b>le type de packaging d'un projet Java </b> , la différence c'est que jar est autonome par rapport a war par exemple  <br>
+  il inclus automatiquement le serveur d'application Tomcat <b>Embedded Server</b> par conte le war génère un fichier d'archive et c'est a nous d'installer le serveur d'application <br>
+  de notre choix et mettre ce fichier war dans ke serveur puis le lancer contrairement a jar qui est a 100% autonome il inclus le serveur tomcat par défaut et lance le serveur puis execute le projet
+
+</p>
+
+<p>Maven et Gradle ce sont des <b>Build Tools</b>  des outils de construction de projet ils permettent <b>  l'installation
+  des dépendances , compiler et builder </b>  le projet, le maven se base sur le fichier <b>pom.xml </b> et le gradle se base sur le fichier <b>build.gradle</b>
+</p>
+
+<p>
+  la commande mvn spring-boot:run fait enfaite trois chose premièrement elle  installe les dépendances qui se trouvent dans le pom.xml <br>
+  puis elle compile projet en convertissant le fichiers .java a des fichier .class bytecode compréhensible par le jvm et finalement elle  build le projet et lance le serveur tomact
+  <br><br><br>
+  <b>mvn spring-boot:run</b><br><br>
+  <b>installation des dépendances </b><br><br>
+  <b>compilation des fichiers .java a des fichier .class bytecode compréhensible par le jvm</b><br><br>
+  <b>build le projet et lance le serveur d'application souvent le Tomcat</b><br><br><br>
+  remarque la commande <b>mvn clean install</b>  elle fait les deux premières étapes installation et compilation
+</p>
+

@@ -1,0 +1,44 @@
+<h1>Persistance and BDD</h1>
+<h2>Object-Relational Mapping ou ORM</h2>
+
+<h1><b>JDBC</b></h1>
+<p>DBC est l’API Java de bas niveau qui permet de communiquer directement avec une base de données relationnelle via des requêtes SQL.</p>
+<h1><b>Hibernate</b> </h1>
+<p>Hibernate est un ORM (Object Relational Mapping) qui permet de mapper automatiquement les objets Java avec les tables d’une base de données relationnelle.</p>
+<h1><b>JPA (Java Persistence API)</b> </h1>
+<p>JPA est une spécification (un ensemble de règles) qui définit comment gérer la persistance des objets Java dans une base de données relationnelle</p>
+<h1><b>Spring Data JPA</b> </h1>
+<p>Spring Data JPA est une simplification de l’utilisation d’un ORM (comme Hibernate), via JPA</p>
+
+
+<h2>JDBC</h2>
+<ul>
+  <li>
+    JDBC → pas ORM
+  </li>
+  <li>
+    Hibernate → ORM
+  </li>
+  <li>
+    Spring Data JPA → facilite l’utilisation d’un ORM
+  </li>
+
+</ul>
+<p> c'est le niveau le plus bas il n y a pas la notion de entity mais il sert a se connecter directement avec la bbd puis gérer les requete sql et le mapping des résultat manuellement si on peut dire</p>
+<pre class="code">
+Connection conn = DriverManager.getConnection(...);
+PreparedStatement ps = conn.prepareStatement("SELECT * FROM user");
+ResultSet rs = ps.executeQuery();
+
+List {{'<'}}User{{'>}} users = new ArrayList<>();
+
+while (rs.next()){{ '{' }}
+  User user = new User();
+  user.setId(rs.getLong("id"));
+  user.setName(rs.getString("name"));
+  users.add(user);
+  {{ '}' }}
+
+</pre>
+
+

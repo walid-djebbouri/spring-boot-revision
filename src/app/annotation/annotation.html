@@ -1,0 +1,63 @@
+<h1>Les annotations Spring boot </h1>
+
+<p> Les annotations Spring Boot sont des métadonnées qui permettent au conteneur Spring d’identifier, configurer et gérer les composants d’une application. </p>
+<p>Un bean est un objet instancié, configuré et géré par le conteneur Spring dans le cadre de l’inversion de contrôle</p>
+<p>Une classe devient un bean si elle est marquée par des annotations comme :
+
+  <b>@Component</b><br><br>
+  <b>@Service</b><br><br>
+  <b>@Repository</b><br><br>
+  <b>@Controller / @RestController</b><br><br>
+  <b>ou déclarée via @Bean dans une classe @Configuration</b><br><br>
+</p>
+
+
+  <table>
+    <tr>
+      <th> @Component</th>
+      <th> 	@Bean </th>
+    </tr>
+  <tr>
+    <td>Sur une classe</td>
+    <td>	Sur une méthode</td>
+  </tr>
+  <tr>
+    <td> Automatique (scan)	</td>
+    <td>Manuel</td>
+  </tr>
+  <tr>
+    <td>Spring crée l’objet directement</td>
+    <td>Toi tu contrôles la création</td>
+  </tr>
+  <tr>
+
+    <td>Simple et rapide	Plus</td>
+    <td>flexible</td>
+  </tr>
+</table>
+
+
+
+<p> spring boot repose sur le principe de inversion de controle et sa implémentation la plus courant et la utiliser l'injection de dépendances <br>
+en utilisant les annotations on dit a spring boot prend c'est classe en charge donc c'est au contineur de spring boot de gérer le cycle de vie de ces classe de l'instanciation et la gestion <br>
+  donc on ne utilise plus le opérateur new(), on peut creer une classe java dans projet spring boot sans utiliser des annotations mais a nous de gérer sa cycle de vie en commençant par l'opérateur new ()
+</p>
+
+<p> @Component est une généralisation et les autres annotations ce sont de stériotypes ou de spécifications  </p>
+
+<p> <b>@Service</b>  est une spécialisation de @Component. Elle est utilisée pour encapsuler la logique métier de l’application.</p>
+<p> <b>@Repository</b> est une spécialisation de @Component utilisée pour la couche de persistance. Elle permet d’interagir avec la base de données </p>
+<p> <b>@Controller</b> est utilisé dans la couche web pour gérer les requêtes HTTP et retourner des vues ou des réponses </p>
+<p> <b>@Entity</b> est une annotation JPA qui permet de mapper une classe Java à une table dans une base de données relationnelle. </p>
+
+<h1>Pourquoi on ne peut pas remplacer un @Configuration et @Bean par @Component</h1>
+<p>la réponse tout cort c'est que on utilise @Configuration et @Bean dans des classes qui gère des classes et bibliiothèque externe ou on ne eux pas annoter le code original de ces bibliothèque par @Component et au meme temps on veut respecter le principe de l'inversion de controle donc ne plus utiliser des new dan notre projet <br>
+donc la solution est d'utiliser un @Bean sur une fonction ou on instance manuellement des classes externe comme les drivers de base de données
+
+</p>
+<pre class="code">
+      @Bean
+      public String getConfig() {{ '{' }}
+        return new Configuration();
+    {{ '}' }}
+</pre>
