@@ -1,0 +1,50 @@
+<h1>Les Collections</h1>
+<p> les listes et les set  les deux hérite de la classe collections et utilise iterator pour parcourir ces list </p>
+<h2>la différence entre une liste et un set</h2>
+
+
+<table>
+  <tr>
+    <th> List</th>
+    <th> 	Set </th>
+  </tr>
+  <tr>
+    <td>accepte des doublant</td>
+    <td>n'accepte pas des doublons en redéfinissant hashcode et equals</td>
+  </tr>
+  <tr>
+    <td> l'ordre d'insertion est respecté	</td>
+    <td> il n y a pas d'ordre parce que elle se base sur le principe de hashage </td>
+  </tr>
+  <tr>
+    <td>on peut utiliser get pour récupérer un objet</td>
+    <td>c'est pas possible d'utiliser le get pare ce que il n ya pas d'ordre mais ile faut utiliser soit les iterators ou bien le stream filter a partir de java 8</td>
+  </tr>
+  <tr>
+
+    <td>très rapide si on connais l'index de l'objet mais très lent dans la recherche</td>
+    <td>très rapide dans la recherche parce que elle se base sur le hashcode</td>
+  </tr>
+</table>
+
+<h1>la redéfinition des méthodes hashcode et equals</h1>
+
+<p>l'idée principale du hashage c'est que deux objets différents peuvent avoir le meme hashcode mais deux objets ayant de hashcode différents sont forcément non identique  </p>
+<p>le hashcode fonction se base par défaut sur l'adresse ne memoire d'objet pour calculer son hashcode, cela veut dire que si on ne redéfinit pas le hashcode tous les objet seront considérés comme différentes l'un de l'autres  </p>
+<p>donc on redéfinit la methode hashcode pour quelle se base sur les valeurs des attribut de l'objet, et on redéfinit la méthode equals pour comparer deux objet ayant le mem hashcode </p>
+<p>lors une recherche dans un set le compilateur commence par calculer le hashcode des objets si il trouve que le hashcode n'est pas identique alors il passe pas a equals parce que ces deux objets sont forcéement pas identique , par contre si les deux objets ont le meme hashcode alors ici il fait <br>
+la comparaison en utilisant equals pour s'assurer quel les deux objets sont vraiment identique
+
+</p>
+
+<p class="code" >
+
+  @Override
+  public boolean equals(Object o)  {{'{'}}
+  if (this == o) return true;
+  if (o == null || getClass() != o.getClass()) return false;
+  Child child = (Child) o;
+  return  Objects.equals(age, child.age)  && Objects.equals(nom, child.nom) && Objects.equals(prenom, child.prenom);
+  {{'}'}}
+
+</p>

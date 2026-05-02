@@ -1,0 +1,36 @@
+<h1>Programmation oriente objet</h1>
+<h2>la différence entre une classe abstraite et une interface</h2>
+
+<h2>Classe abstraite </h2>
+<p>
+une classe qui  possède au moins une fonction abstraite doit obligatoirement etres abstraite , par contre une classe abstraite ne possède pas forcément une fonction abstraite
+</p>
+<p> on utilise le mot clé abstract juste pour empecher l'instanciation d'une classe, meme si cette classe ne possède que des fonctions normales  </p>
+<p>
+  par exemple on déclare une classe abstraite animal qui contient toutes les fonctions
+  de cette classe mais on veut empecher les développeur d'instancier directement cette classe parce que c'est généralisation <br>
+  donc on utilise le mot clé abstract pour pousser les dev a créer des classes enfant par exemple chien chat et comme ça le dev peut utiliser cette classe abstraite
+</p>
+
+<p>
+  l'utilisation de l'annotation @override pour redéfinir des fonctions abstraites n'est pas
+  obligatoire mais c'est recommandé, supposant qu'on se trompe dans le nom d'une fonction abstraite en ajoutant une caractères si on ne utilise pas le
+  @override le compilateur va créer uen nouvelle fonction par cotre si on  utilise @override le compilateur va détecter cette erreur et il va signale une erreur
+  de compilation </p>
+<h3>La signature d'une fonction java</h3>
+<p>la signature d'une fonction java c'est le nom de la fonction le nombre des paramètres l'ordre de ces paramètres et leurs types bien sur, donc java n'accepte pas
+  <br> une fonction avec le meme nom meme type nombre et order de paramètres meme si il n'ont pas le meme type de retour parce que le type de retour
+  <br>ne fait pas partie de la signature de cette fonction  </p>
+<p>une classe abstraite peut posséder des attribut  </p>
+
+<h1>Interface</h1>
+<p>Une interface ne peut contenir que des attributs public static final qu  ne change de valeur et ne depend pas d'une instance et public pour les rendre accessible en dehors de l'interface
+  tous les attributs d'une interface sont considérés  par défaut des public static final donc meme si on n'ajoute pas cela a une variable le compilateur va l'ajoute automatiquement donc ec qui est nécessaire a déclarer c'est le type de variable et l'initiéliser
+
+  <br> </p>
+<p> une interface ne peut posséder que des entetes des fonctions sans corps, et si jamais on et dans l'obligation de créer le corps d'une fonction on doit utiliser le mot clé default pour creer une implémentation par défaut de cette fonction   </p>
+
+<h1>La différence entre une  classe abstraite et une interface</h1>
+
+<p>Une classe abstraite permet de partager à la fois du code et des données entre des classes fortement liées (relation is-a).
+  Alors qu’une interface définit un contrat : elle décrit ce qu’une classe doit faire sans imposer comment, ce qui permet de favoriser le découplage et réduire les dépendances entre les classes.</p>
