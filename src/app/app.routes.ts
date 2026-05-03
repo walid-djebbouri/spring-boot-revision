@@ -5,6 +5,7 @@ import {PersistanceBdd} from './persistance-bdd/persistance-bdd';
 import {JPAEntities} from './jpa-entities/jpa-entities';
 import {POO} from './poo/poo';
 import {Collections} from './collections/collections';
+import {ExceptionErreur} from './exception-erreur/exception-erreur';
 
 export const routes: Routes = [
 
@@ -13,6 +14,7 @@ export const routes: Routes = [
   { path: 'persistance-bbd' , component: PersistanceBdd},
   { path: 'jpa-entities', component: JPAEntities},
   { path: 'poo', component: POO },
-  { path: 'collection', component: Collections}
+  { path: 'collection', component: Collections},
+  { path : 'exceptions', component: ExceptionErreur }
 
 ];
