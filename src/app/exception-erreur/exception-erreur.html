@@ -1,0 +1,21 @@
+<h1>Exceptions End Erreurs </h1>
+<p><b>Exception</b>  une exception est un problème gérable qu'on peut l'anticiper récupérer et le traiter via les try catch , généralement il est lié au code</p>
+<p><b>Erreur</b> C'est problème lié a la jvm qu'on ne peut pas ni l'anticipé ni le gérer en général</p>
+
+<h1>Exceptions et RunTimeException</h1>
+<p> commençant par <b> exception</b> ce sont les exceptions liées aux risques extérieurs qu'on les maitrise pas comme les la lecture des fichiers ou les connexion avec les bdd
+  <br> le compilateur nous oblige a les anticipées via l utilisation du bloque try /catch </p>
+
+<h1>RunTimeException</h1>
+<p><b>RunTimeException</b> ce sont les exceptions no checked remontées au moment de l'exécution d'un code par exemple nullPointerException ou bien ArithmeticException </p>
+
+<h1>Comment créer une exception personnalisable </h1>
+<p>
+  tout simplement pour créer une exception personnalisable il suffit de créer une classe qui  extends un type d'exception et qui  contient des constructeur avec message et cause
+  <br>
+  la deuxième étape c'est dans une fonction on mets throws exception <b> throws InvalidAgeException</b>  et throw new exception <b>throw new InvalidAgeException("Age invalide: " + age + " (doit être <= 18)");</b>
+  <br>
+  troisièmement et finalement on intercepte cette exception en utilisant le bloque try / catch
+
+</p>
+
