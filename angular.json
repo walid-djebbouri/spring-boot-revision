@@ -22,7 +22,7 @@
             "assets": [
               {
                 "glob": "**/*",
-                "input": "public"z
+                "input": "public"
               }
             ],
             "styles": [
